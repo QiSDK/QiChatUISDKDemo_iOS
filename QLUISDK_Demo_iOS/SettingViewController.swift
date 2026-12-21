@@ -169,8 +169,12 @@ class SettingViewController: UIViewController {
         contentView.addSubview(stack)
         stack.snp.makeConstraints { make in
             make.top.equalToSuperview().offset(20)
-            make.left.right.equalToSuperview().inset(20)
             make.bottom.equalToSuperview().offset(-120)
+            // iPhone Duo 内屏 / iPad 宽屏下表单居中、限宽 600，窄屏仍左右各留 20
+            make.centerX.equalToSuperview()
+            make.width.lessThanOrEqualTo(600)
+            make.left.greaterThanOrEqualToSuperview().offset(20)
+            make.left.equalToSuperview().offset(20).priority(.high)
         }
     }
 

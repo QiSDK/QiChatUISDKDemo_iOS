@@ -212,7 +212,10 @@ class ViewController: UIViewController, LineDetectDelegate {
 
         view.addSubview(statusLabel)
         statusLabel.snp.makeConstraints { make in
-            make.left.right.equalToSuperview().inset(40)
+            make.centerX.equalToSuperview()
+            make.width.lessThanOrEqualTo(560)
+            make.left.greaterThanOrEqualToSuperview().offset(40)
+            make.left.equalToSuperview().offset(40).priority(.high)
             make.bottom.equalTo(supportBtn.snp.top).offset(-24)
         }
     }
